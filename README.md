@@ -128,6 +128,8 @@ Every small icon comes from a library: Lucide (`src/icons/`, plus `public/assets
 - Profile of a graduate: the five stops climb from left to right along a dotted path that ends in an arrow (`public/assets/art/path-profile-wide.svg`; a plain dotted line on phones, `path-profile-tall.svg`).
 - Every section title: a small rising mark above it (`public/assets/art/ascent-mark.svg`).
 - Gold buttons: an arrow that lifts up and to the right on hover. Reveals rise as you scroll. Only transform and opacity move, and nothing moves with reduced motion on.
+- The gold glow behind the hero drifts down and to the right as you scroll, following the reader along the path (`.env__glow`, moved by `site.js`; it stays still with reduced motion on).
+- A thin gold line across the top of the window shows how far down the page you are (`.progress`).
 - New line by the 1980 closing: "We prepare arrows to fly high and reach far." It comes from the logo brief, so ECA should approve it. The Spanish ("Preparamos flechas para volar alto y llegar lejos.") is flagged for ECA's official wording.
 
 `/favicon.svg` is still the "ECA" text mark; replace it with the real mark when ECA provides it.

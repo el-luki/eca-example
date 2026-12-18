@@ -111,25 +111,26 @@ These are at the top of `public/assets/css/site.css`. The colors were sampled by
 
 **Motion:** only `transform` and `opacity` are animated. With `prefers-reduced-motion: reduce`, nothing moves. Without JavaScript, all content shows; on Admissions and Tuition, both tab panels are simply shown one after the other.
 
-## Where the friend's art goes
+## Icons, art and the rising-arrow motif
 
-Illustrations live in `public/assets/art/`. Replace a file with one of the **same name**; no code changes are needed. SVG is preferred (keep the same viewBox, under about 30 KB each). Small UI icons now come from Lucide, so the art is only for real illustrations.
+Every small icon comes from a library: Lucide (`src/icons/`, plus `public/assets/icons/arrow-up-right.svg` for the button arrow) and Simple Icons for brand marks. Nothing is hand-drawn. To change one, copy another icon from the same Lucide version into `src/icons/` and use `{{icon:name}}`.
 
-| File | Shown at (CSS px) | Where |
-|---|---|---|
-| `hero-companion.svg` | 120–152, square | Homepage hero, floating beside the photo (it bobs gently) |
-| `since-1980-seal.svg` | 52, square | Homepage hero, "Since 1980" chip |
-| `graduate-academic.svg` | 84–120, circle crop | Homepage "Profile of a graduate" and About "Student outcomes" |
-| `graduate-bilingual.svg` | same | same |
-| `graduate-socioemotional.svg` | same | same |
-| `graduate-spiritual.svg` | same | same |
-| `graduate-servant-leadership.svg` | same | same |
-| `path-profile-wide.svg` | full width × 224 (stretches) | Homepage, desktop path through the five stops |
-| `path-profile-tall.svg` | 32 × list height (stretches) | Homepage, phone path down the five stops |
-| `sl-hero-scene.svg` | up to 480 × 336 (viewBox 0 0 600 420) | Student Life hero |
-| `/favicon.svg` | 32 | Browser tab (replace with the real ECA mark) |
+| Spot | Icon |
+|---|---|
+| Profile of a graduate (home) and Student outcomes (About) | book-open, languages, heart-handshake, cross, hand-helping |
+| Homepage hero, floating gold disc | send (a paper plane, "fly high") |
+| Homepage hero, "Since 1980" chip | church |
+| Student Life hero | photo placeholder, like the other pages |
 
-The gold wavy line under the homepage headline is inline SVG in `src/pages/home.*.html`.
+**The motif.** ECA's new identity (from the logo brief) is a dynamic stroke that builds a path and becomes an upward arrow: direction, movement, transcendence. The sample carries that idea with simple gold strokes. It does not recreate the real logo, which still waits on ECA.
+
+- Under the homepage headline and under "1980": a stroke that rises and ends in an arrow (inline SVG in `src/pages/home.*.html`).
+- Profile of a graduate: the five stops climb from left to right along a dotted path that ends in an arrow (`public/assets/art/path-profile-wide.svg`; a plain dotted line on phones, `path-profile-tall.svg`).
+- Every section title: a small rising mark above it (`public/assets/art/ascent-mark.svg`).
+- Gold buttons: an arrow that lifts up and to the right on hover. Reveals rise as you scroll. Only transform and opacity move, and nothing moves with reduced motion on.
+- New line by the 1980 closing: "We prepare arrows to fly high and reach far." It comes from the logo brief, so ECA should approve it. The Spanish ("Preparamos flechas para volar alto y llegar lejos.") is flagged for ECA's official wording.
+
+`/favicon.svg` is still the "ECA" text mark; replace it with the real mark when ECA provides it.
 
 ## Placeholders that need real content or permission
 
@@ -184,13 +185,14 @@ The gold wavy line under the homepage headline is inline SVG in `src/pages/home.
 30. **Mark 12:30–31 quote on Student Life:** the English is a common modern wording and the Spanish is RVR1960. Confirm which translations ECA uses.
 31. **PDFs and forms:** the fact sheet, handbook, school profile and so on are linked on the live site, not copied. Several are English only, but the Spanish pages link to them too.
 
-**Spanish lines to review:** 4 `<!-- REVIEW ES -->` flags are left (17 were fixed on Dec 18, 2026). Search for them in `src/pages/*.es.html`:
+**Spanish lines to review:** 5 `<!-- REVIEW ES -->` flags are left (17 were fixed on Dec 18, 2026, and one was added for the new motto line). Search for them in `src/pages/*.es.html`:
 
 | File | What's left |
 |---|---|
 | home | The hero line is ECA's purpose statement. ECA's official Spanish version is in its PEI 2025-26 ("Declaración de propósito"); paste that exact text in. |
 | about | The Statement of Faith. ECA's official Spanish version is in the PEI 2025-26 ("Declaración de fe", eight pillars); paste that exact text in. |
 | student-life | Mark 12:30–31 is RVR1960; ECA's documents don't say which translation it uses. |
+| home (closing) | The new motto line from the logo brief, "Preparamos flechas para volar alto y llegar lejos." Use ECA's official Spanish if it exists. |
 | tuition | The category names (empresarial, ministerial, financiada por el empleador); ECA doesn't publish them in Spanish. |
 
 Choices made on Dec 18 that follow ECA's own Spanish PEI: the motto stays in English ("Training for Life"), the value is "Respeto y honor", the fifth graduate trait is "Liderazgo servicial", and the language model is "inmersión en inglés de salida temprana (early exit)" with "técnicas de instrucción estructuradas y contextualizadas". "Service outreach" is now "Servicio a la comunidad" everywhere (not "servicio social", which in Colombia means the required grade 10–11 hours). Middle School and High School keep their English names, with ECA's "escuela media" and "escuela alta" in the text, because ECA's grade split (5–8, 9–12) doesn't match Colombia's "básica secundaria". Links to English-only PDFs and forms now say "(en inglés)".

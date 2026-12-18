@@ -44,7 +44,7 @@ Inside page files, `{{link:key}}`, `{{icon:name}}`, `{{admissions-day}}` and `{{
 - **URLs:** the English ones match the live site. The Spanish ones are under `/es/`.
 - **Text:** taken from the public pages of eca.edu.co.
   - Spanish is written in natural Colombian Spanish. The Admissions page reuses the school's own `/admisiones/` text.
-  - 4 lines are still flagged `<!-- REVIEW ES -->` (17 fixed on Dec 18).
+  - 5 lines are still flagged `<!-- REVIEW ES -->` (17 fixed on Dec 18; 1 added for the new motto line).
 - **Sample rules:**
   - every page has the sample banner and `noindex, nofollow`, plus an `X-Robots-Tag` header in `_headers`;
   - no student photos, only labeled gray placeholders;
@@ -90,7 +90,7 @@ Other checks that passed:
    - the English screening dates, which appear only on the Spanish page;
    - Bible translations.
 2. **Spanish review:** done on Dec 18, 2026 (second session): 17 flags fixed, 4 left. Two of the four (the hero purpose line and the Statement of Faith) need ECA's official Spanish text from its PEI 2025-26 pasted in; see README, "Spanish lines to review".
-3. **The friend's illustrations:** they drop into `public/assets/art/` under the same file names. The table in the README gives sizes.
+3. **Icons and art:** all icons now come from Lucide and Simple Icons (Lucas asked for library icons, Dec 18). The rising-arrow motif from ECA's logo brief is described in the README; the real logo still waits on ECA.
 4. **Still to check:** tap the WhatsApp button on a phone.
 5. **Optional, only if the user asks:**
    - rebuild the pages that are still linked to the live site (Calendars, Uniforms, Transportation, Lunch, Online payments, Financial information, Vacations with a purpose);

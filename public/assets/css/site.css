@@ -220,6 +220,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .btn--navy { background: var(--navy-800); color: var(--white); }
 .btn--navy:hover { background: var(--blue-600); color: var(--white); }
 .btn svg { width: 1.25rem; height: 1.25rem; flex: none; }
+.btn--gold:not(:has(svg))::after {
+  content: ""; width: 1.1rem; height: 1.1rem; flex: none; background: currentColor;
+  -webkit-mask: url(/assets/icons/arrow-up-right.svg) no-repeat center / contain;
+  mask: url(/assets/icons/arrow-up-right.svg) no-repeat center / contain;
+  transition: transform 0.25s var(--ease-settle);
+}
+.btn--gold:hover::after { transform: translate(2px, -2px); }
 .btn-row { display: flex; flex-wrap: wrap; gap: var(--s-3); }
 
 /* ---------- Materials ---------- */
@@ -264,6 +271,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* ---------- Sections ---------- */
 .section { padding-block: var(--s-8); }
 .section__head { display: grid; gap: var(--s-3); max-width: 40rem; margin-bottom: var(--s-6); }
+.section__head > h2::before {
+  content: ""; display: block; width: 2.75rem; height: 0.9rem; margin-bottom: var(--s-3);
+  background: url(/assets/art/ascent-mark.svg) no-repeat left center / contain;
+}
 .section__head p { color: var(--ink-soft); font-size: var(--step-1); }
 
 /* ---------- Hero ---------- */
@@ -280,10 +291,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .hero__title span { display: block; }
 .hero__title span + span { padding-left: 0.42em; }
-.camino {
-  width: min(22rem, 80%); height: auto; margin-top: calc(-1 * var(--s-3));
-  color: var(--gold-400);
-}
+/* The ascent stroke: a path that rises and becomes an arrow (from the new
+   identity: direction, movement, transcendence). Simple strokes, not the logo. */
+.ascent { display: block; height: auto; color: var(--gold-400); overflow: visible; }
+.camino { width: min(22rem, 80%); margin-top: calc(-1 * var(--s-3)); }
 .hero__intro { font-size: var(--step-1); color: var(--ink-soft); max-width: 34rem; line-height: 1.5; }
 
 .hero__stage { position: relative; perspective: 1400px; }
@@ -296,20 +307,21 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   border-radius: var(--r-pill);
   max-width: 19rem;
 }
-.hero__float img { width: 3.25rem; height: 3.25rem; flex: none; }
+.hero__float .ico { --ico: 3.25rem; }
 .hero__float p { font-weight: 600; line-height: 1.25; font-size: var(--step--1); }
 .hero__float strong { display: block; font-size: var(--step-1); font-stretch: 80%; }
 .hero__art {
   position: absolute; right: calc(-1 * var(--s-3)); top: calc(-1 * var(--s-6));
-  width: 7.5rem; height: auto; z-index: 2;
+  --ico: 5rem; z-index: 2; border-radius: 50%;
 }
+.ico--gold { background: var(--gold-400); color: var(--navy-900); box-shadow: 0 14px 28px -14px rgba(176, 112, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.6) inset; }
 
 @media (min-width: 60rem) {
   .hero { padding-block: var(--s-8) var(--s-9); }
   .hero__grid { grid-template-columns: 1.1fr 0.9fr; gap: var(--s-8); }
   .hero__window { transform: rotateY(-8deg) rotateX(2deg); transform-origin: left center; }
   .hero__float { left: calc(-1 * var(--s-7)); bottom: var(--s-6); }
-  .hero__art { width: 9.5rem; right: calc(-1 * var(--s-6)); }
+  .hero__art { --ico: 6rem; right: calc(-1 * var(--s-6)); }
 }
 
 /* ---------- Journey (admissions) ---------- */
@@ -346,29 +358,26 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   padding: var(--s-3) var(--s-5) var(--s-3) var(--s-3);
   border-radius: var(--r-window);
 }
-.stop__art {
-  width: 5.25rem; height: 5.25rem; border-radius: 50%;
-  background: var(--white); box-shadow: var(--depth-1); padding: 0.4rem;
-}
+.stop__art { --ico: 4.25rem; }
 .stop h3 { font-size: var(--step-1); }
 .stop p { color: var(--ink-soft); font-size: var(--step--1); line-height: 1.4; margin-top: 0.15rem; }
 
 @media (min-width: 64rem) {
   .profile__path { display: none; }
   .profile__path--wide {
-    display: block; left: 0; right: 0; top: 2rem; bottom: auto; width: 100%; height: 14rem;
+    display: block; left: 0; right: 0; top: 0; bottom: auto; width: 100%; height: 14rem;
   }
   .stops { grid-template-columns: repeat(5, 1fr); gap: var(--s-4); align-items: start; }
   .stop {
     grid-template-columns: 1fr; justify-items: center; text-align: center;
     padding: var(--s-5) var(--s-4) var(--s-6);
   }
-  .stop__art { width: 7.5rem; height: 7.5rem; margin-top: calc(-1 * var(--s-2)); }
-  /* the path dips and rises; the stops ride it */
-  .stop:nth-child(2) { margin-top: var(--s-8); }
-  .stop:nth-child(3) { margin-top: var(--s-6); }
-  .stop:nth-child(4) { margin-top: var(--s-9); }
-  .stop:nth-child(5) { margin-top: var(--s-5); }
+    .stop__art { --ico: 5rem; }
+  /* the path climbs: each stop sits a step higher, like the arrow rising */
+  .stop:nth-child(1) { margin-top: 8rem; }
+  .stop:nth-child(2) { margin-top: 6rem; }
+  .stop:nth-child(3) { margin-top: 4rem; }
+  .stop:nth-child(4) { margin-top: 2rem; }
 }
 
 /* ---------- Values (deep material) ---------- */
@@ -400,8 +409,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .since .since__year {
   font-size: clamp(5rem, 2rem + 18vw, 13rem); font-weight: 700; font-stretch: 75%;
   line-height: 0.8; letter-spacing: -0.03em;
-  color: transparent; -webkit-text-stroke: 2px var(--blue-600);
+  color: var(--blue-600);
 }
+.since .ascent--since { width: min(16rem, 60%); margin-top: calc(-1 * var(--s-4)); }
+.since .since__motto { font-size: var(--step-1); font-weight: 500; font-style: italic; color: var(--ink-soft); }
 .since p { font-size: var(--step-2); font-stretch: 85%; font-weight: 600; max-width: 30rem; }
 
 /* ---------- Footer ---------- */

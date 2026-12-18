@@ -11,8 +11,9 @@ description: El Camino Academy es un colegio cristiano y bilingüe en Bogotá qu
     <div class="hero__grid">
       <div class="hero__copy">
         <h1 class="hero__title" id="hero-title" lang="en"><span>Training</span> <span>for Life</span></h1>
-        <svg class="camino" viewBox="0 0 360 40" aria-hidden="true" fill="none">
-          <path d="M4 26C60 8 92 34 150 22s90-18 130-6 52 10 76 2" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+        <svg class="ascent camino" viewBox="0 -14 360 70" aria-hidden="true" fill="none">
+          <path d="M6 50C120 50 210 44 268 26S326 2 344 -4" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+          <path d="M327.5 -9L344 -4L334 10" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         <p class="hero__intro">El Camino Academy es una comunidad educativa de impacto, centrada en Cristo, que con bases bíblicas forma líderes servidores bilingües para transformar su entorno mientras siguen a Jesús.</p> <!-- REVIEW ES: es la declaración de propósito de ECA. La versión oficial en español está en el PEI 2025-26 (eca.edu.co), "Declaración de propósito"; reemplazar con ese texto exacto ("…comunidad educativa de impacto, centrada en Cristo… siervos líderes bilingües para transformar su mundo…") -->
         <div class="btn-row">
@@ -28,9 +29,9 @@ description: El Camino Academy es un colegio cristiano y bilingüe en Bogotá qu
             <span class="ph__note">Imagen provisional hasta que ECA autorice las fotos</span>
           </figure>
         </div>
-        <img class="hero__art" src="/assets/art/hero-companion.svg" width="200" height="200" alt="">
+        <span class="hero__art ico ico--gold" aria-hidden="true">{{icon:send}}</span>
         <div class="panel panel--near hero__float">
-          <img src="/assets/art/since-1980-seal.svg" width="96" height="96" alt="">
+          <span class="ico">{{icon:church}}</span>
           <p><strong>Desde 1980</strong> Acompañando a familias cristianas en Bogotá</p>
         </div>
       </div>
@@ -81,23 +82,23 @@ description: El Camino Academy es un colegio cristiano y bilingüe en Bogotá qu
       <img class="profile__path profile__path--wide" src="/assets/art/path-profile-wide.svg" alt="" width="1000" height="220" loading="lazy">
       <ul class="stops">
         <li class="panel stop reveal">
-          <img class="stop__art" src="/assets/art/graduate-academic.svg" width="240" height="240" alt="" loading="lazy">
+          <span class="stop__art ico">{{icon:book-open}}</span>
           <div><h3>Académico</h3><p>Competente en todas las áreas</p></div>
         </li>
         <li class="panel stop reveal" style="--d:.08s">
-          <img class="stop__art" src="/assets/art/graduate-bilingual.svg" width="240" height="240" alt="" loading="lazy">
+          <span class="stop__art ico">{{icon:languages}}</span>
           <div><h3>Bilingüe</h3><p>Habla inglés y español con fluidez</p></div>
         </li>
         <li class="panel stop reveal" style="--d:.16s">
-          <img class="stop__art" src="/assets/art/graduate-socioemotional.svg" width="240" height="240" alt="" loading="lazy">
+          <span class="stop__art ico">{{icon:heart-handshake}}</span>
           <div><h3>Socioemocional</h3><p>Centrado en Cristo y con relaciones sanas</p></div>
         </li>
         <li class="panel stop reveal" style="--d:.24s">
-          <img class="stop__art" src="/assets/art/graduate-spiritual.svg" width="240" height="240" alt="" loading="lazy">
+          <span class="stop__art ico">{{icon:cross}}</span>
           <div><h3>Espiritual</h3><p>Arraigado en las Escrituras, formado por la fe</p></div>
         </li>
         <li class="panel stop reveal" style="--d:.32s">
-          <img class="stop__art" src="/assets/art/graduate-servant-leadership.svg" width="240" height="240" alt="" loading="lazy">
+          <span class="stop__art ico">{{icon:hand-helping}}</span>
           <div><h3>Liderazgo servicial</h3><p>Lidera y sirve con integridad</p></div>
         </li>
       </ul>
@@ -122,8 +123,13 @@ description: El Camino Academy es un colegio cristiano y bilingüe en Bogotá qu
   <!-- SINCE 1980 -->
   <section class="section wrap since" aria-labelledby="since-title">
     <p class="since__year" aria-hidden="true">1980</p>
+    <svg class="ascent ascent--since" viewBox="0 -14 360 70" aria-hidden="true" fill="none">
+      <path d="M6 50C120 50 210 44 268 26S326 2 344 -4" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+      <path d="M327.5 -9L344 -4L334 10" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
     <h2 id="since-title" class="visually-hidden">Nuestra historia</h2>
     <p>Al servicio de las familias cristianas desde 1980.</p>
+    <p class="since__motto"><!-- REVIEW ES: lema de la nueva identidad; usar la redacción oficial de ECA si existe -->Preparamos flechas para volar alto y llegar lejos.</p>
     <div class="btn-row">
       <a class="btn btn--navy" href="{{admissions-day}}">Inscríbase al Día de Admisiones</a>
     </div>

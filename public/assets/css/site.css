@@ -310,18 +310,18 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .hero__float .ico { --ico: 3.25rem; }
 .hero__float p { font-weight: 600; line-height: 1.25; font-size: var(--step--1); }
 .hero__float strong { display: block; font-size: var(--step-1); font-stretch: 80%; }
-.hero__art {
+.ico.hero__art {
   position: absolute; right: calc(-1 * var(--s-3)); top: calc(-1 * var(--s-6));
   --ico: 5rem; z-index: 2; border-radius: 50%;
 }
-.ico--gold { background: var(--gold-400); color: var(--navy-900); box-shadow: 0 14px 28px -14px rgba(176, 112, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.6) inset; }
+.ico.ico--gold { background: var(--gold-400); color: var(--navy-900); box-shadow: 0 14px 28px -14px rgba(176, 112, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.6) inset; }
 
 @media (min-width: 60rem) {
   .hero { padding-block: var(--s-8) var(--s-9); }
   .hero__grid { grid-template-columns: 1.1fr 0.9fr; gap: var(--s-8); }
   .hero__window { transform: rotateY(-8deg) rotateX(2deg); transform-origin: left center; }
   .hero__float { left: calc(-1 * var(--s-7)); bottom: var(--s-6); }
-  .hero__art { --ico: 6rem; right: calc(-1 * var(--s-6)); }
+  .ico.hero__art { --ico: 6rem; right: calc(-1 * var(--s-6)); }
 }
 
 /* ---------- Journey (admissions) ---------- */
@@ -358,7 +358,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   padding: var(--s-3) var(--s-5) var(--s-3) var(--s-3);
   border-radius: var(--r-window);
 }
-.stop__art { --ico: 4.25rem; }
+.ico.stop__art { --ico: 4.25rem; }
 .stop h3 { font-size: var(--step-1); }
 .stop p { color: var(--ink-soft); font-size: var(--step--1); line-height: 1.4; margin-top: 0.15rem; }
 
@@ -372,7 +372,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     grid-template-columns: 1fr; justify-items: center; text-align: center;
     padding: var(--s-5) var(--s-4) var(--s-6);
   }
-    .stop__art { --ico: 5rem; }
+    .ico.stop__art { --ico: 5rem; }
   /* the path climbs: each stop sits a step higher, like the arrow rising */
   .stop:nth-child(1) { margin-top: 8rem; }
   .stop:nth-child(2) { margin-top: 6rem; }

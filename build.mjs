@@ -14,6 +14,7 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync, cpSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 import { layout, ROUTES, ADMISSIONS_DAY, WHATSAPP } from './src/layout.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
@@ -62,6 +63,12 @@ function parse(file) {
 rmSync(out, { recursive: true, force: true });
 cpSync(join(root, 'public'), out, { recursive: true });
 
+// Cache-busting: add a short content hash to the stylesheet and script links,
+// so a new deploy is never shown with an old cached CSS or JS file.
+const ver = p => createHash('sha256').update(readFileSync(join(root, 'public', p))).digest('hex').slice(0, 8);
+const VERSIONS = { '/assets/css/site.css': ver('assets/css/site.css'), '/assets/js/site.js': ver('assets/js/site.js') };
+const bust = s => s.replace(/(href|src)="(\/assets\/(?:css\/site\.css|js\/site\.js))"/g, (m, a, p) => `${a}="${p}?v=${VERSIONS[p]}"`);
+
 const pages = readdirSync(join(root, 'src/pages')).filter(f => f.endsWith('.html'));
 const seen = new Set();
 for (const f of pages) {
@@ -80,7 +87,7 @@ for (const f of pages) {
   const page = layout({ lang, key, title: meta.title, description: meta.description, body: html.trimEnd(), icon });
   const dest = join(out, path, 'index.html');
   mkdirSync(dirname(dest), { recursive: true });
-  writeFileSync(dest, withBase(page));
+  writeFileSync(dest, withBase(bust(page)));
   seen.add(`${key}.${lang}`);
 }
 

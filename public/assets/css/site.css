@@ -117,9 +117,23 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   pointer-events: none; overflow: hidden;
   background:
     radial-gradient(38rem 30rem at 85% 8%, rgba(58, 88, 151, 0.22), transparent 70%),
-    radial-gradient(30rem 26rem at 0% 30%, rgba(246, 176, 45, 0.18), transparent 70%),
     radial-gradient(44rem 34rem at 60% 70%, rgba(46, 67, 126, 0.12), transparent 70%),
     linear-gradient(180deg, #ffffff 0%, var(--env) 40%);
+}
+
+/* The gold glow on the left is its own layer, so site.js can move it as the
+   visitor scrolls (transform only). With reduced motion it stays where it is. */
+.env__glow {
+  position: absolute; left: -30rem; top: 7rem; width: 60rem; height: 52rem;
+  background: radial-gradient(closest-side, rgba(246, 176, 45, 0.2), transparent 70%);
+  will-change: transform;
+}
+
+/* Reading progress: a thin gold line across the top of the window */
+.progress {
+  position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 60;
+  background: var(--gold-400); transform: scaleX(0); transform-origin: left center;
+  pointer-events: none;
 }
 
 /* ---------- Sample banner ---------- */

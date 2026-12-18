@@ -94,7 +94,7 @@ export function layout({ lang, key, title, description, body, icon }) {
 
 <div class="sample-banner" role="note">${t.banner}</div>
 
-<div class="env" aria-hidden="true"></div>
+<div class="env" aria-hidden="true"><div class="env__glow"></div></div>
 
 <header class="site-header wrap">
   <div class="bar">

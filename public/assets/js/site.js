@@ -1,4 +1,4 @@
-// ECA design sample: menu sheet + scroll reveals. No dependencies.
+// ECA design sample: menu sheet, tabs, scroll glow, progress line and reveals. No dependencies.
 (function () {
   var btn = document.querySelector('.menu-btn');
   var sheet = document.getElementById('menu-sheet');
@@ -48,8 +48,34 @@
     if (e.key === 'Escape') drops.forEach(function (d) { if (d.open) { d.open = false; d.querySelector('summary').focus(); } });
   });
 
-  var items = document.querySelectorAll('.reveal');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Scroll effects, one rAF per frame:
+  // - the gold glow drifts down and to the right, like the path in the logo;
+  // - a thin gold line at the top shows how far down the page the visitor is.
+  var glow = reduce ? null : document.querySelector('.env__glow');
+  var bar = document.createElement('div');
+  bar.className = 'progress';
+  bar.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(bar);
+  var ticking = false;
+  function onScroll() {
+    ticking = false;
+    var y = window.scrollY || 0;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(y / max, 1) : 0).toFixed(4) + ')';
+    if (glow) {
+      var t = Math.min(y, 1400) / 1400;
+      glow.style.transform = 'translate3d(' + (t * 28).toFixed(2) + 'vw,' + (Math.min(y, 1400) * 0.6).toFixed(1) + 'px,0) scale(' + (1 + t * 0.15).toFixed(3) + ')';
+    }
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  var items = document.querySelectorAll('.reveal');
   if (reduce || !('IntersectionObserver' in window)) {
     items.forEach(function (el) { el.classList.add('is-in'); });
     return;

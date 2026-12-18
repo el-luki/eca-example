@@ -217,7 +217,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
   min-height: 52px; padding: var(--s-3) var(--s-5); max-width: 100%;
   border-radius: var(--r-pill);
-  font: inherit; font-weight: 600; line-height: 1.25; text-align: center; text-decoration: none; cursor: pointer;
+  font: inherit; font-weight: 600; line-height: 1.25; text-align: center; text-wrap: balance; text-decoration: none; cursor: pointer;
   transition: transform 0.25s var(--ease-settle), box-shadow 0.25s, background-color 0.2s;
 }
 .btn:hover { transform: translateY(-2px); }

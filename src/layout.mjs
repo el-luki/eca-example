@@ -99,7 +99,7 @@ export function layout({ lang, key, title, description, body, icon }) {
 
 <header class="site-header wrap">
   <div class="bar">
-    <a class="mark" href="${L('home')}" aria-label="${t.homeLabel}"><img class="mark__logo" src="/assets/brand/eca-logo.png" width="551" height="194" alt=""> <span class="mark__sub">El Camino Academy</span></a>
+    <a class="mark" href="${L('home')}" aria-label="${t.homeLabel}"><img class="mark__logo" src="/assets/brand/eca-logo.png" width="551" height="194" alt=""></a>
     <nav class="nav" aria-label="${t.main}">
       ${navLinks}
       <details class="drop">

@@ -168,10 +168,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   font-weight: 700; font-stretch: 75%; font-size: 1.6rem; letter-spacing: 0.02em;
 }
 .mark__logo { height: 2rem; width: auto; }
-.mark__sub {
-  font-size: var(--step--1); font-weight: 500; font-stretch: 100%; letter-spacing: 0;
-  color: var(--ink-soft); display: none;
-}
 .nav { display: none; }
 .nav a, .lang, .menu-btn {
   display: inline-flex; align-items: center; justify-content: center;
@@ -209,7 +205,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @media (min-width: 60rem) {
   .menu-btn, .sheet { display: none !important; }
   .nav { display: flex; gap: var(--s-1); }
-  .mark__sub { display: inline; }
 }
 
 /* ---------- Buttons ---------- */
@@ -668,12 +663,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .drop__panel a { justify-content: flex-start; gap: var(--s-2); border-radius: 0.75rem; }
 .drop__panel .icon { width: 0.9rem; height: 0.9rem; opacity: 0.7; }
 @media (min-width: 60rem) and (max-width: 79.99rem) {
-  .mark__sub { display: none; }
   .nav a, .drop summary { padding: 0 var(--s-3); }
 }
 /* Menu labels never break onto two lines. Spanish labels are longer, so the
-   Spanish pages keep the menu button a little longer and drop the subtitle
-   and extra padding until there is room. */
+   Spanish pages keep the menu button a little longer and drop the extra
+   padding until there is room. */
 .mark, .nav a, .drop summary, .lang { white-space: nowrap; }
 @media (min-width: 60rem) and (max-width: 71.99rem) {
   :lang(es) .nav { display: none; }
@@ -681,7 +675,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   :lang(es) .sheet:not([hidden]) { display: block !important; }
 }
 @media (min-width: 72rem) and (max-width: 89.99rem) {
-  :lang(es) .mark__sub { display: none; }
   :lang(es) .nav a, :lang(es) .drop summary { padding: 0 var(--s-3); }
 }
 

@@ -478,18 +478,57 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .page-hero__grid { grid-template-columns: 1.1fr 0.9fr; }
 }
 
-/* Segmented control (visionOS ornament) */
-.ornament {
-  display: flex; gap: var(--s-1); padding: var(--s-1);
-  border-radius: 1.6rem; width: max-content; max-width: 100%;
-  flex-wrap: wrap; /* every section link stays visible, no hidden sideways scroll */
+/* "On this page": dropdown on phones and tablets, sticky sidebar on laptops */
+html { scroll-padding-top: 6.5rem; }
+.toc { position: relative; width: min(100% - 2 * var(--gutter), var(--wrap)); margin-inline: auto; z-index: 20; }
+.toc__toggle {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s-3);
+  width: 100%; min-height: 48px; padding: 0 var(--s-4); cursor: pointer;
+  font: inherit; font-weight: 600; color: var(--navy-800);
+  background: var(--glass-strong); border: 1px solid var(--glass-edge); border-radius: var(--r-pill);
+  box-shadow: var(--depth-2);
 }
-.ornament a {
-  display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s-4);
-  border-radius: var(--r-pill); white-space: nowrap; text-decoration: none; color: var(--navy-800); font-weight: 600;
-  font-size: var(--step--1);
+.toc__toggle .icon { transition: transform 0.25s ease; }
+.toc.is-open .toc__toggle .icon { transform: rotate(180deg); }
+.toc__toggle:focus-visible, .toc__list a:focus-visible { outline: 3px solid var(--gold-400); outline-offset: 2px; }
+.toc__title { margin: 0 0 var(--s-2); font-size: var(--step--1); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+.toc__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.toc__list a {
+  display: flex; align-items: center; min-height: 44px; padding: var(--s-1) var(--s-3);
+  border-left: 3px solid transparent; border-radius: 0 0.6rem 0.6rem 0;
+  color: var(--navy-800); font-weight: 600; font-size: var(--step--1); line-height: 1.3; text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
-.ornament a:hover { background: rgba(46, 67, 126, 0.1); }
+.toc__list a:hover { background: rgba(46, 67, 126, 0.08); }
+.toc__list a[aria-current="location"] { border-left-color: var(--gold-400); background: rgba(246, 176, 45, 0.16); color: var(--navy-900); }
+.toc--js .toc__title { display: none; }
+.toc--js .toc__list {
+  position: absolute; left: 0; right: 0; top: calc(100% + var(--s-2));
+  padding: var(--s-2); background: var(--glass-strong); border: 1px solid var(--glass-edge);
+  border-radius: var(--r-panel); box-shadow: var(--depth-3);
+  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+  max-height: 70vh; overflow-y: auto;
+}
+.toc--js:not(.is-open) .toc__list { display: none; }
+@media (min-width: 64rem) {
+  .toc-layout {
+    width: min(100% - 2 * var(--gutter), var(--wrap)); margin-inline: auto;
+    display: grid; grid-template-columns: 12.5rem minmax(0, 1fr); gap: var(--s-6); align-items: start;
+  }
+  .toc-layout__body { min-width: 0; }
+  .toc-layout__body > .wrap { width: 100%; }
+  .toc {
+    position: sticky; top: 6.5rem; width: auto; margin: 0; padding-top: var(--s-8);
+    max-height: calc(100vh - 7.5rem); overflow-y: auto;
+  }
+  .toc__toggle, .toc--js .toc__toggle { display: none; }
+  .toc__title, .toc--js .toc__title { display: block; padding-left: var(--s-3); }
+  .toc__list, .toc--js .toc__list, .toc--js:not(.is-open) .toc__list {
+    display: grid; position: static; padding: 0; background: none; border: 0; border-left: 1px solid var(--line);
+    border-radius: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; max-height: none; overflow: visible;
+  }
+  .toc__list a { margin-left: -2px; }
+}
 
 /* Spiritual formation: one large window, four smaller panels */
 .formation { display: grid; gap: var(--s-4); }
@@ -621,7 +660,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .service__side, .service__copy { align-content: start; }
 .btn-row { align-items: center; }
 .page-hero__lead { grid-template-columns: minmax(0, 1fr); }
-.ornament { justify-self: start; }
 
 /* ==========================================================================
    Shared components for the full site

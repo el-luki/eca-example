@@ -75,6 +75,42 @@
   window.addEventListener('resize', onScroll);
   onScroll();
 
+  // "On this page": dropdown on small screens, scroll-spy highlight everywhere
+  var toc = document.querySelector('[data-toc]');
+  if (toc) {
+    var tocBtn = toc.querySelector('.toc__toggle');
+    var tocLinks = Array.prototype.slice.call(toc.querySelectorAll('.toc__list a'));
+    toc.classList.add('toc--js');
+    tocBtn.hidden = false;
+    var setOpen = function (open, focusBtn) {
+      toc.classList.toggle('is-open', open);
+      tocBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open && tocLinks[0]) tocLinks[0].focus();
+      if (!open && focusBtn) tocBtn.focus();
+    };
+    tocBtn.addEventListener('click', function () { setOpen(!toc.classList.contains('is-open')); });
+    tocLinks.forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
+    document.addEventListener('click', function (e) {
+      if (toc.classList.contains('is-open') && !toc.contains(e.target)) setOpen(false);
+    });
+    toc.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && toc.classList.contains('is-open')) { e.preventDefault(); setOpen(false, true); }
+    });
+    var mark = function (id) {
+      tocLinks.forEach(function (a) {
+        if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
+      });
+    };
+    var targets = tocLinks.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); }).filter(Boolean);
+    if ('IntersectionObserver' in window && targets.length) {
+      var spy = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) { if (entry.isIntersecting) mark(entry.target.id); });
+      }, { rootMargin: '-35% 0px -60% 0px' });
+      targets.forEach(function (t) { spy.observe(t); });
+    }
+  }
+
   var items = document.querySelectorAll('.reveal');
   if (reduce || !('IntersectionObserver' in window)) {
     items.forEach(function (el) { el.classList.add('is-in'); });

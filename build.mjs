@@ -67,6 +67,22 @@ cpSync(join(root, 'public'), out, { recursive: true });
 // so a new deploy is never shown with an old cached CSS or JS file.
 const ver = p => createHash('sha256').update(readFileSync(join(root, 'public', p))).digest('hex').slice(0, 8);
 const VERSIONS = { '/assets/css/site.css': ver('assets/css/site.css'), '/assets/js/site.js': ver('assets/js/site.js') };
+// "On this page": lift the hero's section list into a sidebar (laptop) / dropdown (phone)
+function withToc(html) {
+  const m = html.match(/\s*<nav class="panel ornament" aria-label="([^"]+)">([\s\S]*?)<\/nav>/);
+  if (!m) return html;
+  const label = m[1];
+  const links = [...m[2].matchAll(/<a href="(#[^"]+)">([\s\S]*?)<\/a>/g)];
+  html = html.replace(m[0], '');
+  const cut = html.indexOf('</section>') + '</section>'.length;
+  const items = links.map(([, href, text]) => `<li><a href="${href}">${text.trim()}</a></li>`).join('');
+  const toc = `<nav class="toc" aria-label="${label}" data-toc>` +
+    `<button class="toc__toggle" type="button" aria-expanded="false" aria-controls="toc-list" hidden><span>${label}</span>${icon('chevron-down')}</button>` +
+    `<p class="toc__title" aria-hidden="true">${label}</p>` +
+    `<ul class="toc__list" id="toc-list" role="list">${items}</ul></nav>`;
+  return html.slice(0, cut) + `\n<div class="toc-layout">${toc}<div class="toc-layout__body">` + html.slice(cut) + `\n</div></div>`;
+}
+
 const bust = s => s.replace(/(href|src)="(\/assets\/(?:css\/site\.css|js\/site\.js))"/g, (m, a, p) => `${a}="${p}?v=${VERSIONS[p]}"`);
 
 const pages = readdirSync(join(root, 'src/pages')).filter(f => f.endsWith('.html'));
@@ -84,6 +100,7 @@ for (const f of pages) {
     .replace(/\{\{icon:([a-z0-9-]+)\}\}/g, (_, n) => icon(n))
     .replace(/\{\{admissions-day\}\}/g, ADMISSIONS_DAY)
     .replace(/\{\{whatsapp\}\}/g, WHATSAPP);
+  html = withToc(html);
   const page = layout({ lang, key, title: meta.title, description: meta.description, body: html.trimEnd(), icon });
   const dest = join(out, path, 'index.html');
   mkdirSync(dirname(dest), { recursive: true });

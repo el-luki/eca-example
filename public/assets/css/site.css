@@ -650,6 +650,19 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .mark__sub { display: none; }
   .nav a, .drop summary { padding: 0 var(--s-3); }
 }
+/* Menu labels never break onto two lines. Spanish labels are longer, so the
+   Spanish pages keep the menu button a little longer and drop the subtitle
+   and extra padding until there is room. */
+.mark, .nav a, .drop summary, .lang { white-space: nowrap; }
+@media (min-width: 60rem) and (max-width: 71.99rem) {
+  :lang(es) .nav { display: none; }
+  :lang(es) .menu-btn { display: inline-flex !important; }
+  :lang(es) .sheet:not([hidden]) { display: block !important; }
+}
+@media (min-width: 72rem) and (max-width: 89.99rem) {
+  :lang(es) .mark__sub { display: none; }
+  :lang(es) .nav a, :lang(es) .drop summary { padding: 0 var(--s-3); }
+}
 
 /* Footer extras */
 .footer__social { display: flex; gap: var(--s-2); margin-top: var(--s-4); }

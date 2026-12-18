@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="240" height="240" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<!-- PLACEHOLDER ART: replace with the illustrator's file, same name and viewBox -->
+<path d="M60 8c30 1 53 21 52 52-1 30-23 52-53 52C29 111 8 90 9 59 10 29 31 7 60 8z" fill="#e7edf7"/>
+<path d="M60 98V54" stroke="#011b3a" stroke-width="3"/><path d="M60 70c-14 0-22-8-24-20 14-1 22 6 24 20zM60 62c2-16 12-24 26-24-1 16-11 24-26 24z" stroke="#011b3a" stroke-width="3"/><path d="M38 98h44" stroke="#2e437e" stroke-width="3"/><path d="M60 14v10M60 34v0M44 22l5 6M76 22l-5 6M36 36l7 2M84 36l-7 2" stroke="#f6b02d" stroke-width="3"/></svg>

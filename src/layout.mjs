@@ -35,7 +35,7 @@ const T = {
     parents: 'Parents', alumni: 'Alumni', staff: 'Staff portal',
     otherLang: 'es', otherShort: 'ES', otherLabel: 'ES: ver esta página en español',
     contact: 'Contact', address: 'Calle 221 # 52-02<br>Bogotá, Colombia 111166',
-    fromUS: '(from the U.S.)', hours: 'Office hours', hoursText: '7:00–4:00, <span class="nowrap">Mon–Fri</span>',
+    fromUS: '(from the U.S.)', hours: 'Office hours', hoursText: '7:00 a.m. to 4:00 p.m., <span class="nowrap">Mon–Fri</span>',
     quick: 'Quick links', payments: 'Online payments', facts: 'FACTS Family Portal', lunch: 'Lunch &amp; snacks', financial: 'Financial information',
     involved: 'Get involved', careers: 'Careers', follow: 'Follow ECA',
     legal: 'Design sample by Haneul Studio, not the official ECA site. Logo, photos and illustrations are placeholders.',

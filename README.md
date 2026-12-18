@@ -132,7 +132,7 @@ Every small icon comes from a library: Lucide (`src/icons/`, plus `public/assets
 - A thin gold line across the top of the window shows how far down the page you are (`.progress`).
 - New line by the 1980 closing: "We prepare arrows to fly high and reach far." It comes from the logo brief, so ECA should approve it. The Spanish ("Preparamos flechas para volar alto y llegar lejos.") is flagged for ECA's official wording.
 
-`/favicon.svg` is still the "ECA" text mark; replace it with the real mark when ECA provides it.
+**The logo.** The header, the footer and the browser tab use ECA's real logo, taken from the logo on eca.edu.co (Lucas OK'd this on Dec 18). The files are in `public/assets/brand/`: `eca-logo.png` (gold and blue, for light backgrounds), `eca-logo-light.png` (gold with white letters, for the navy footer), plus `/favicon.png` and `/apple-touch-icon.png` (the gold mark alone). They were cut from the 600 px version of the live logo with a transparent background. If ECA can share the original vector file (SVG or AI), swap it in for even sharper edges.
 
 ## Placeholders that need real content or permission
 
@@ -150,7 +150,7 @@ Every small icon comes from a library: Lucide (`src/icons/`, plus `public/assets
 
 **Logos.**
 
-11. ECA logo: currently the text "ECA" in the header, the footer and the favicon.
+11. ECA logo: now the real logo from eca.edu.co. Ask ECA for the vector original if they have one.
 12. Accreditation logos for ACSI and MSA (About, Academics).
 13. About, "Memberships" and "Partnerships": the live page shows these only as logo images with no names, so I left four empty logo slots. ECA needs to say which organizations they are.
 14. Work at ECA: logos for RCE, TeachBeyond, First Love and MissionNext.
@@ -209,4 +209,4 @@ The Spanish Admissions page reuses the school's own wording from its live `/admi
 - **Layout:** no sideways scrolling at 375 px or 1280 px on any page.
 - **Tabs (Admissions, Tuition):** they switch by click and by arrow keys, and they wrap onto two rows on phones.
 - **WhatsApp:** `https://wa.me/573175140602` redirects to WhatsApp's chat page for that number. Tap it once on a phone to confirm it opens the chat.
-- **No files from eca.edu.co:** nothing is copied, no images are downloaded, and there are no student photos.
+- **Files from eca.edu.co:** only the school logo (Lucas OK'd it on Dec 18). No other images are copied, and there are no student photos.

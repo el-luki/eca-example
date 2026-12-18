@@ -38,7 +38,7 @@ const T = {
     fromUS: '(from the U.S.)', hours: 'Office hours', hoursText: '7:00 a.m. to 4:00 p.m., <span class="nowrap">Mon–Fri</span>',
     quick: 'Quick links', payments: 'Online payments', facts: 'FACTS Family Portal', lunch: 'Lunch &amp; snacks', financial: 'Financial information',
     involved: 'Get involved', careers: 'Careers', follow: 'Follow ECA',
-    legal: 'Design sample by Haneul Studio, not the official ECA site. Logo, photos and illustrations are placeholders.',
+    legal: 'Design sample by Haneul Studio, not the official ECA site. Photos and illustrations are placeholders.',
     icons: 'Icons: Lucide (ISC) and Simple Icons (CC0).',
     wa: 'Admissions', waLabel: 'Admissions chat on WhatsApp',
     suffix: ' (design sample)',
@@ -55,7 +55,7 @@ const T = {
     fromUS: '(desde EE. UU.)', hours: 'Horario de oficina', hoursText: '7:00 a.&nbsp;m. a 4:00 p.&nbsp;m., <span class="nowrap">lunes a viernes</span>',
     quick: 'Enlaces rápidos', payments: 'Pagos en línea', facts: 'Portal de familias FACTS', lunch: 'Almuerzos y refrigerios', financial: 'Información financiera',
     involved: 'Participe', careers: 'Trabaje con nosotros', follow: 'Síganos',
-    legal: 'Muestra de diseño de Haneul Studio, no es el sitio oficial de ECA. El logo, las fotos y las ilustraciones son provisionales.',
+    legal: 'Muestra de diseño de Haneul Studio, no es el sitio oficial de ECA. Las fotos y las ilustraciones son provisionales.',
     icons: 'Íconos: Lucide (ISC) y Simple Icons (CC0).',
     wa: 'Admisiones', waLabel: 'Admisiones por WhatsApp',
     suffix: ' (muestra de diseño)',
@@ -82,7 +82,8 @@ export function layout({ lang, key, title, description, body, icon }) {
 <title>${title}${t.suffix}</title>
 <meta name="description" content="${description}">
 <meta name="theme-color" content="#011b3a">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" hreflang="${other}" href="${r[other]}">
 <link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
@@ -98,7 +99,7 @@ export function layout({ lang, key, title, description, body, icon }) {
 
 <header class="site-header wrap">
   <div class="bar">
-    <a class="mark" href="${L('home')}" aria-label="${t.homeLabel}">ECA <span class="mark__sub">El Camino Academy</span></a>
+    <a class="mark" href="${L('home')}" aria-label="${t.homeLabel}"><img class="mark__logo" src="/assets/brand/eca-logo.png" width="551" height="194" alt=""> <span class="mark__sub">El Camino Academy</span></a>
     <nav class="nav" aria-label="${t.main}">
       ${navLinks}
       <details class="drop">
@@ -130,7 +131,7 @@ ${body}
   <div class="wrap">
     <div class="footer__grid">
       <div>
-        <p class="footer__mark">ECA</p>
+        <p class="footer__mark"><img src="/assets/brand/eca-logo-light.png" width="551" height="194" alt="ECA"></p>
         <p>El Camino Academy</p>
         <ul class="footer__social">
           <li><a href="https://www.facebook.com/ElCaminoAcademy/" aria-label="Facebook">${icon('brand-facebook')}</a></li>

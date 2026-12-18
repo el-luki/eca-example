@@ -48,8 +48,8 @@ Inside page files, `{{link:key}}`, `{{icon:name}}`, `{{admissions-day}}` and `{{
 - **Sample rules:**
   - every page has the sample banner and `noindex, nofollow`, plus an `X-Robots-Tag` header in `_headers`;
   - no student photos, only labeled gray placeholders;
-  - no files copied from eca.edu.co (it's linked only);
-  - the logo is a text mark "ECA".
+  - no files copied from eca.edu.co except the school logo (everything else is linked only);
+  - the logo is ECA's real logo from eca.edu.co (Lucas OK'd it on Dec 18).
 - **Design:** a spatial, glass-panel style using the brand colors sampled from the live site (navy `#000721` / `#011b3a`, blue `#2e437e`, gold `#f6b02d`). The type is self-hosted Instrument Sans. Animation uses only transform and opacity and turns off with reduced motion.
 - **WhatsApp:** `wa.me/573175140602` redirects (302) to WhatsApp's chat page for that number. It hasn't been tapped on a real phone yet.
 
@@ -82,7 +82,7 @@ Other checks that passed:
 
 1. **Waiting on ECA or the user** (the full numbered list is in `README.md`, "Placeholders"):
    - photos and photo permission;
-   - the ECA logo;
+   - the ECA logo as a vector file (the sample uses the 600 px PNG from the live site);
    - logos for the accreditations (ACSI, MSA), memberships, partnerships and mission partners;
    - staff and Parent Council photos and names;
    - approval of the new copy I wrote;
@@ -90,7 +90,7 @@ Other checks that passed:
    - the English screening dates, which appear only on the Spanish page;
    - Bible translations.
 2. **Spanish review:** done on Dec 18, 2026 (second session): 17 flags fixed, 4 left. Two of the four (the hero purpose line and the Statement of Faith) need ECA's official Spanish text from its PEI 2025-26 pasted in; see README, "Spanish lines to review".
-3. **Icons and art:** all icons now come from Lucide and Simple Icons (Lucas asked for library icons, Dec 18). The rising-arrow motif from ECA's logo brief is described in the README; the real logo still waits on ECA.
+3. **Icons and art:** all icons now come from Lucide and Simple Icons (Lucas asked for library icons, Dec 18). The rising-arrow motif from ECA's logo brief is described in the README; the header, footer and tab icon now use ECA's real logo.
 4. **Still to check:** tap the WhatsApp button on a phone.
 5. **Optional, only if the user asks:**
    - rebuild the pages that are still linked to the live site (Calendars, Uniforms, Transportation, Lunch, Online payments, Financial information, Vacations with a purpose);

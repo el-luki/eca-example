@@ -167,6 +167,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   color: var(--navy-800); text-decoration: none;
   font-weight: 700; font-stretch: 75%; font-size: 1.6rem; letter-spacing: 0.02em;
 }
+.mark__logo { height: 2rem; width: auto; }
 .mark__sub {
   font-size: var(--step--1); font-weight: 500; font-stretch: 100%; letter-spacing: 0;
   color: var(--ink-soft); display: none;
@@ -214,9 +215,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* ---------- Buttons ---------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
-  min-height: 52px; padding: 0 var(--s-5);
+  min-height: 52px; padding: var(--s-3) var(--s-5); max-width: 100%;
   border-radius: var(--r-pill);
-  font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
+  font: inherit; font-weight: 600; line-height: 1.25; text-align: center; text-decoration: none; cursor: pointer;
   transition: transform 0.25s var(--ease-settle), box-shadow 0.25s, background-color 0.2s;
 }
 .btn:hover { transform: translateY(-2px); }
@@ -242,6 +243,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .btn--gold:hover::after { transform: translate(2px, -2px); }
 .btn-row { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+/* Phones: buttons in a row take the full width, so long labels get room and wrap
+   onto two centered lines instead of running into the edges. */
+@media (max-width: 35.99rem) {
+  .btn-row .btn { flex: 1 1 100%; padding-inline: var(--s-6); }
+}
 
 /* ---------- Materials ---------- */
 .panel {
@@ -440,6 +446,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .site-footer a:hover { color: var(--gold-400); }
 .footer__grid { display: grid; gap: var(--s-6); }
 .footer__mark { font-size: 2.5rem; font-weight: 700; font-stretch: 75%; color: var(--white); line-height: 1; }
+.footer__mark img { height: 3rem; width: auto; }
 .site-footer h2 { font-size: var(--step-0); font-stretch: 100%; color: var(--gold-400); margin-bottom: var(--s-3); font-weight: 600; }
 .site-footer address { font-style: normal; display: grid; gap: var(--s-2); }
 .footer__links { display: grid; gap: var(--s-1); }
@@ -479,8 +486,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* Segmented control (visionOS ornament) */
 .ornament {
   display: flex; gap: var(--s-1); padding: var(--s-1);
-  border-radius: var(--r-pill); width: max-content; max-width: 100%;
-  overflow-x: auto; scrollbar-width: none;
+  border-radius: 1.6rem; width: max-content; max-width: 100%;
+  flex-wrap: wrap; /* every section link stays visible, no hidden sideways scroll */
 }
 .ornament a {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s-4);

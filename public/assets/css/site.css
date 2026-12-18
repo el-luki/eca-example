@@ -533,7 +533,8 @@ html { scroll-padding-top: 6.5rem; }
 /* Spiritual formation: one large window, four smaller panels */
 .formation { display: grid; gap: var(--s-4); }
 .formation__lead { display: grid; gap: var(--s-4); padding: var(--s-4); }
-.formation__lead .ph { min-height: 14rem; }
+.formation__lead .ph { min-height: 14rem; width: 100%; }
+.formation > * { min-width: 0; }
 .formation__lead div { display: grid; gap: var(--s-2); padding: 0 var(--s-2) var(--s-2); }
 .formation__lead h3 { font-size: var(--step-2); font-stretch: 85%; }
 .formation__lead p, .formation__item p { color: var(--ink-soft); }
@@ -543,7 +544,7 @@ html { scroll-padding-top: 6.5rem; }
 }
 .formation__item p { font-size: var(--step--1); line-height: 1.4; }
 @media (min-width: 60rem) {
-  .formation { grid-template-columns: 1.2fr 1fr 1fr; grid-template-rows: auto auto; }
+  .formation { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto; }
   .formation__lead { grid-row: span 2; }
   .formation__item { grid-template-columns: 1fr; align-content: start; padding: var(--s-5); }
 }

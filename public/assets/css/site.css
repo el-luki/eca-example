@@ -286,9 +286,20 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* ---------- Sections ---------- */
 .section { padding-block: var(--s-8); }
 .section__head { display: grid; gap: var(--s-3); max-width: 40rem; margin-bottom: var(--s-6); }
+/* The "A" from ECA's logo marks each section. With motion on, it hops into place as the section scrolls in. */
 .section__head > h2::before {
-  content: ""; display: block; width: 2.75rem; height: 0.9rem; margin-bottom: var(--s-3);
-  background: url(/assets/art/ascent-mark.svg) no-repeat left center / contain;
+  content: ""; display: block; width: 1.75rem; height: 1.625rem; margin-bottom: var(--s-3);
+  background: url(/assets/brand/eca-a.png) no-repeat left bottom / contain;
+  transform-origin: 50% 100%;
+}
+.a-hop .section__head > h2::before { opacity: 0; transform: translateY(0.75rem) scale(0.9); }
+.a-hop .section__head.is-in > h2::before { animation: a-hop 0.9s var(--ease-settle, cubic-bezier(.2,.8,.2,1)) both; }
+@keyframes a-hop {
+  0%   { opacity: 0; transform: translateY(0.75rem) scale(0.9); }
+  45%  { opacity: 1; transform: translateY(-0.45rem) scale(1.04, 0.97); }
+  70%  { transform: translateY(0) scale(1.06, 0.92); }
+  85%  { transform: translateY(-0.12rem) scale(0.98, 1.02); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
 }
 .section__head p { color: var(--ink-soft); font-size: var(--step-1); }
 
@@ -549,30 +560,8 @@ html { scroll-padding-top: 6.5rem; }
   .formation__item { grid-template-columns: 1fr; align-content: start; padding: var(--s-5); }
 }
 
-/* Week at ECA: a horizontal strip of day panels */
-.week { position: relative; }
-.week__strip {
-  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(15rem, 78%);
-  gap: var(--s-4); overflow-x: auto; scroll-snap-type: x mandatory;
-  padding: var(--s-2) var(--gutter) var(--s-5);
-  margin-inline: calc(-1 * var(--gutter));
-  scrollbar-width: thin;
-}
-.day {
-  scroll-snap-align: start; display: grid; gap: var(--s-3); align-content: start;
-  padding: var(--s-5); border-radius: var(--r-window); min-height: 15rem;
-}
-.day__name { font-size: var(--step-2); font-stretch: 80%; font-weight: 700; }
-.day ul { display: grid; gap: var(--s-2); }
-.day li {
-  padding: var(--s-2) var(--s-3); border-radius: 0.75rem; background: rgba(46, 67, 126, 0.07);
-  font-size: var(--step--1); font-weight: 500;
-}
-.day li.is-key { background: var(--gold-200); }
+/* Small note line (used under tables) */
 .week__note { font-size: var(--step--1); color: var(--ink-soft); }
-@media (min-width: 64rem) {
-  .week__strip { grid-auto-flow: row; grid-template-columns: repeat(5, 1fr); overflow: visible; margin-inline: 0; padding-inline: 0; }
-}
 
 /* Service outreach */
 .service { display: grid; gap: var(--s-5); padding: var(--s-6) var(--s-5); overflow: hidden; }
@@ -875,6 +864,9 @@ html { scroll-padding-top: 6.5rem; }
   color: var(--ink-soft); font-weight: 600; font-size: var(--step--1);
 }
 .logo-slot strong { display: block; color: var(--ink); font-size: var(--step-0); }
+.logo-slot--img { border: 1px solid rgba(46, 67, 126, 0.12); background: #fff; padding: var(--s-3) var(--s-4); }
+.logo-slot--img img { width: auto; height: auto; max-width: 100%; max-height: 5rem; object-fit: contain; }
+.card .logo-slot--img { min-height: 7rem; }
 
 /* Contact person card */
 .contact { display: grid; gap: var(--s-4); padding: var(--s-6) var(--s-5); }

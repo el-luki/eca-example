@@ -111,6 +111,19 @@
     }
   }
 
+  // The "A" over each section heading hops into place once, as the section scrolls in.
+  // Only with motion on; otherwise the A simply stays put.
+  var heads = document.querySelectorAll('.section__head');
+  if (!reduce && 'IntersectionObserver' in window && heads.length) {
+    document.documentElement.classList.add('a-hop');
+    var hopIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('is-in'); hopIO.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -12% 0px' });
+    heads.forEach(function (h) { hopIO.observe(h); });
+  }
+
   var items = document.querySelectorAll('.reveal');
   if (reduce || !('IntersectionObserver' in window)) {
     items.forEach(function (el) { el.classList.add('is-in'); });
